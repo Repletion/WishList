@@ -12,4 +12,5 @@ export default defineConfig({
       ignored: ['**/db.json'],
     },
   },
+  base: '/WishList/',
 })
