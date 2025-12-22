@@ -1,5 +1,15 @@
 import type { Wish, CreateWishDto } from '../types/wish';
 
+interface Pagination {
+    first: number,
+    prev: number,
+    next: number,
+    last: number,
+    pages: number,
+    items: number,
+    data: Wish[]
+}
+
 const API_URL = 'http://localhost:3000/wishes';
 
 async function handleResponse<T>(response: Response): Promise<T> {
@@ -9,11 +19,15 @@ async function handleResponse<T>(response: Response): Promise<T> {
     return response.json();
 }
 
-// get request that returns all wishes, sorted by creation date in a particular order 
-export const getWishes = async (sortBy: string = 'createdAt', order: '' | '-' = '-'): Promise<Wish[]> => {
-    const response = await fetch(`${API_URL}?_sort=${order}${sortBy}`);
-    // `http://localhost:3000/wishes?_sort=createdAt&_order=desc`
-    return handleResponse<Wish[]>(response);
+// get request that returns paginated wishes, sorted by creation date in a particular order 
+export const getWishes = async (
+    page: number = 1,
+    limit: number = 12,
+    sortBy: string = 'createdAt',
+    order: '' | '-' = '-'
+): Promise<Pagination> => {
+    const response = await fetch(`${API_URL}?_page=${page}&_per_page=${limit}&_sort=${order}${sortBy}`)
+    return handleResponse<Pagination>(response);
 };
 
 // create a new wish

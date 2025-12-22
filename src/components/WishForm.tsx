@@ -21,8 +21,6 @@ const WishForm: React.FC<WishFormProps> = ({ initialData, onSuccess }) => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
-
-        console.log("STOP RIGHT THERE!");
         // debugger; // Це зупинить виконання коду в браузері, щоб ти міг подивитись, що в консолі
         setIsSubmitting(true);
 

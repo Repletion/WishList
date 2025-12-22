@@ -6,7 +6,7 @@ interface ActionBarProps {
 }
 
 const ActionBar: React.FC<ActionBarProps> = ({ onAddClick }) => {
-    const { loadWishes } = useWishes();
+    const { handleSort } = useWishes();
 
 
     // function for sort handling
@@ -19,10 +19,10 @@ const ActionBar: React.FC<ActionBarProps> = ({ onAddClick }) => {
         // assign order and load wishes
         if (direction == "asc") {
             const order = '';
-            loadWishes(sortBy, order);
+            handleSort(sortBy, order);
         } else {
             const order = '-';
-            loadWishes(sortBy, order);
+            handleSort(sortBy, order);
         }
 
 
