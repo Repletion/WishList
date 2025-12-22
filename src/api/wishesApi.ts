@@ -58,8 +58,8 @@ export const deleteWish = async (id: string): Promise<void> => {
     const response = await fetch(`${API_URL}/${id}`, {
         method: 'DELETE',
     });
-    //   if (!response.ok) {
-    //     throw new Error('Не вдалося видалити елемент');
-    //   }
+    if (!response.ok) {
+        throw new Error("Deletion failed");
+    }
     return handleResponse<void>(response);
 };

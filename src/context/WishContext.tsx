@@ -37,14 +37,11 @@ export const WishProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (data) {
 
             setWishes(prev => {
-                // Якщо ми завантажуємо нову сторінку з нуля (наприклад, змінили сортування)
                 if (!isAppending) return data;
 
-                // Якщо ми ДОДАЄМО (loadMore), робимо перевірку на дублікати:
                 const existingIds = new Set(prev.map((item: Wish) => item.id));
                 const uniqueNewItems = data.filter((item: Wish) => !existingIds.has(item.id));
 
-                // Повертаємо старі елементи + тільки унікальні нові
                 return [...prev, ...uniqueNewItems];
             });
             setHasMore(data.length === LIMIT);
@@ -84,7 +81,6 @@ export const WishProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     useEffect(() => {
-        // Початкове завантаження першої сторінки
         fetchWishes(1, false, sortConfig.sortBy, sortConfig.order);
     }, [fetchWishes, sortConfig]);
 
