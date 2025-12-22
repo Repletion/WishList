@@ -10,7 +10,7 @@ interface Pagination {
     data: Wish[]
 }
 
-const API_URL = 'http://localhost:3000/wishes';
+const API_URL = 'https://my-json-server.typicode.com/repletion/WishList/wishes';
 
 async function handleResponse<T>(response: Response): Promise<T> {
     if (!response.ok) {
@@ -22,7 +22,7 @@ async function handleResponse<T>(response: Response): Promise<T> {
 // get request that returns paginated wishes, sorted by creation date in a particular order 
 export const getWishes = async (
     page: number = 1,
-    limit: number = 12,
+    limit: number = 10,
     sortBy: string = 'createdAt',
     order: '' | '-' = '-'
 ): Promise<Pagination> => {

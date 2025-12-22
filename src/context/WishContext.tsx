@@ -23,7 +23,7 @@ export const WishProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [wishes, setWishes] = useState<Wish[]>([]);
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
-    const LIMIT = 12;
+    const LIMIT = 10;
     const [sortConfig, setSortConfig] = useState({ sortBy: 'createdAt', order: '-' as '' | '-' });
 
     // use our universal API hook
@@ -45,6 +45,17 @@ export const WishProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 return [...prev, ...uniqueNewItems];
             });
             setHasMore(data.length === LIMIT);
+            setPage(prev => isAppending ? prev + 1 : 2)
+        } else {
+            setWishes(prev => {
+                if (!isAppending) return response;
+
+                const existingIds = new Set(prev.map((item: Wish) => item.id));
+                const uniqueNewItems = response.filter((item: Wish) => !existingIds.has(item.id));
+
+                return [...prev, ...uniqueNewItems];
+            });
+            setHasMore(response.length === LIMIT);
             setPage(prev => isAppending ? prev + 1 : 2)
         }
     }, [request]);
