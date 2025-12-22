@@ -8,25 +8,57 @@ interface WishContextType {
     wishes: Wish[];
     isLoading: boolean;
     error: string | null;
+    hasMore: boolean;
+    loadMore: () => Promise<void>;
     // methods
-    loadWishes: (sortBy?: string, order?: '' | '-') => Promise<void>;
     addWish: (data: CreateWishDto) => Promise<void>;
     updateWish: (id: string, data: Partial<CreateWishDto>) => Promise<void>;
     removeWish: (id: string) => Promise<void>;
+    handleSort: (sortBy: string, order: '' | '-') => Promise<void>;
 }
 
 const WishContext = createContext<WishContextType | undefined>(undefined);
 
 export const WishProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [wishes, setWishes] = useState<Wish[]>([]);
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
+    const LIMIT = 12;
+    const [sortConfig, setSortConfig] = useState({ sortBy: 'createdAt', order: '-' as '' | '-' });
 
     // use our universal API hook
     const { request, isLoading, error, status } = useApi<any>();
 
-    const loadWishes = useCallback(async (sortBy = 'createdAt', order: '' | '-' = '-') => {
-        const data = await request(() => wishesApi.getWishes(sortBy, order));
-        if (data) setWishes(data);
+    const fetchWishes = useCallback(async (pageNum: number, isAppending: boolean, sortBy: string, order: '' | '-') => {
+        const response = await request(() => wishesApi.getWishes(pageNum, LIMIT, sortBy, order));
+        const data = response.data
+
+
+        if (data) {
+
+            setWishes(prev => {
+                if (!isAppending) return data;
+
+                const existingIds = new Set(prev.map((item: Wish) => item.id));
+                const uniqueNewItems = data.filter((item: Wish) => !existingIds.has(item.id));
+
+                return [...prev, ...uniqueNewItems];
+            });
+            setHasMore(data.length === LIMIT);
+            setPage(prev => isAppending ? prev + 1 : 2)
+        }
     }, [request]);
+
+    const handleSort = async (sortBy: string, order: '' | '-') => {
+        setSortConfig({ sortBy, order });
+        // reset to page 1 and overwrite the list
+        await fetchWishes(1, false, sortBy, order);
+    };
+
+    const loadMore = async () => {
+        // continue with current sort settings and append
+        await fetchWishes(page, true, sortConfig.sortBy, sortConfig.order);
+    };
 
     const addWish = async (data: CreateWishDto) => {
         const newWish = await request(() => wishesApi.createWish(data), "Wish added!");
@@ -49,11 +81,21 @@ export const WishProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     useEffect(() => {
-        loadWishes();
-    }, [loadWishes]);
+        fetchWishes(1, false, sortConfig.sortBy, sortConfig.order);
+    }, [fetchWishes, sortConfig]);
 
     return (
-        <WishContext.Provider value={{ wishes, isLoading, error, loadWishes, addWish, updateWish, removeWish }}>
+        <WishContext.Provider value={{
+            wishes,
+            isLoading,
+            error,
+            addWish,
+            updateWish,
+            removeWish,
+            handleSort,
+            loadMore,
+            hasMore
+        }}>
             {children}
             {status && <Snackbar status={status} />}
         </WishContext.Provider>

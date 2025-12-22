@@ -24,13 +24,11 @@ export const useApi = <T>() => {
             const result = await serviceMethod();
 
             if (successMessage) {
-                console.log("Setting status success"); // Додай цей лог
                 setStatus({ msg: successMessage, type: 'success' });
                 setTimeout(
                     () => {
-                        console.log("Timeout triggered - clearing status");
                         setStatus(null);
-                    }, 5000);
+                    }, 3000);
             }
 
             return result;
