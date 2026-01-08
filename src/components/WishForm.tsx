@@ -52,7 +52,7 @@ const WishForm: React.FC<WishFormProps> = ({ initialData, onSuccess }) => {
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700">Опис</label>
+                <label className="block text-sm font-medium text-gray-700">Description</label>
                 <textarea
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}

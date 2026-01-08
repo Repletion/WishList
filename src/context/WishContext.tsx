@@ -9,8 +9,8 @@ interface WishContextType {
     isLoading: boolean;
     error: string | null;
     hasMore: boolean;
-    loadMore: () => Promise<void>;
     // methods
+    loadMore: () => Promise<void>;
     addWish: (data: CreateWishDto) => Promise<void>;
     updateWish: (id: string, data: Partial<CreateWishDto>) => Promise<void>;
     removeWish: (id: string) => Promise<void>;

@@ -25,10 +25,9 @@ export const useApi = <T>() => {
 
             if (successMessage) {
                 setStatus({ msg: successMessage, type: 'success' });
-                setTimeout(
-                    () => {
-                        setStatus(null);
-                    }, 3000);
+                setTimeout(() => {
+                    setStatus(null);
+                }, 3000);
             }
 
             return result;
