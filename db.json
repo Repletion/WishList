@@ -84,7 +84,7 @@
       "id": "1009",
       "title": "Minimalist Desk Lamp",
       "description": "LED Desk Lamp with Wireless Charger and USB Port",
-      "price": 55,
+      "price": 50,
       "image": "",
       "createdAt": "2025-12-09T19:20:00.000Z"
     },
@@ -100,7 +100,7 @@
       "id": "1011",
       "title": "Gaming Mouse",
       "description": "Logitech G502 HERO High Performance Wired Gaming Mouse",
-      "price": 49,
+      "price": 50,
       "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1000",
       "createdAt": "2025-12-11T21:05:00.000Z"
     },

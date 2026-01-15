@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useWishes } from '../context/WishContext';
 
 interface ActionBarProps {
@@ -7,24 +7,39 @@ interface ActionBarProps {
 
 const ActionBar: React.FC<ActionBarProps> = ({ onAddClick }) => {
     const { handleSort } = useWishes();
-
+    const [priceSort, setPriceSort] = useState<'' | '-'>('');
+    const [dateSort, setDateSort] = useState<'' | '-'>('-');
 
     // function for sort handling
     const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const value = e.target.value;
 
+        const id = e.target.id
 
-        // split 
-        const [sortBy, direction] = value.split('-') as [string, 'asc' | 'desc'];
-        // assign order and load wishes
-        if (direction == "asc") {
-            const order = '';
-            handleSort(sortBy, order);
+        // SPLIT
+
+        // const [sortBy, direction] = value.split('-') as [string, 'asc' | 'desc'];
+        // // assign order and load wishes
+        // if (direction == "asc") {
+        //     const order = '';
+        //     handleSort(sortBy, order);
+        // } else {
+        //     const order = '-';
+        //     handleSort(sortBy, order);
+        // }
+
+        if (id == "sortPrice") {
+            e.target.value == '' ? setPriceSort('') : setPriceSort('-');
+            console.log("Price Sort Changed")
+            console.log("pricesort:", priceSort)
+            console.log("datesort:", dateSort)
+            handleSort(priceSort, dateSort)
         } else {
-            const order = '-';
-            handleSort(sortBy, order);
+            e.target.value == '' ? setDateSort('') : setDateSort('-');
+            console.log("Date Sort Changed")
+            console.log("pricesort:", priceSort)
+            console.log("datesort:", dateSort)
+            handleSort(priceSort, dateSort)
         }
-
 
     };
 
@@ -37,18 +52,27 @@ const ActionBar: React.FC<ActionBarProps> = ({ onAddClick }) => {
             <div className="flex items-center gap-3 w-full sm:w-auto">
 
                 <div className="flex items-center gap-2">
-                    <label htmlFor="sort" className="text-sm font-medium text-gray-700 whitespace-nowrap">
-                        Sort:
+                    <label htmlFor="sortPrice" className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                        Price:
                     </label>
                     <select
-                        id="sort"
+                        id="sortPrice"
                         onChange={handleSortChange}
                         className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 outline-none"
                     >
-                        <option value="createdAt-desc">Newest first</option>
-                        <option value="createdAt-asc">Oldest first</option>
-                        <option value="price-asc">Cheapest first</option>
-                        <option value="price-desc">Expensive first</option>
+                        <option value='-'>Cheapest first</option>
+                        <option value=''>Expensive first</option>
+                    </select>
+                    <label htmlFor="sortDate" className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                        Date:
+                    </label>
+                    <select
+                        id="sortDate"
+                        onChange={handleSortChange}
+                        className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 outline-none"
+                    >
+                        <option value="-">Newest first</option>
+                        <option value="">Oldest first</option>
                     </select>
                 </div>
 

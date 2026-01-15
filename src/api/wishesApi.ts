@@ -23,10 +23,11 @@ async function handleResponse<T>(response: Response): Promise<T> {
 export const getWishes = async (
     page: number = 1,
     limit: number = 12,
-    sortBy: string = 'createdAt',
-    order: '' | '-' = '-'
+    // sortBy: string = 'createdAt',
+    priceOrder: '' | '-' = '-',
+    createdAtOrder: '' | '-' = '-',
 ): Promise<Pagination> => {
-    const response = await fetch(`${API_URL}?_page=${page}&_per_page=${limit}&_sort=${order}${sortBy}`)
+    const response = await fetch(`${API_URL}?_page=${page}&_per_page=${limit}&_sort=${priceOrder}price,${createdAtOrder}createdAt`)
     return handleResponse<Pagination>(response);
 };
 
